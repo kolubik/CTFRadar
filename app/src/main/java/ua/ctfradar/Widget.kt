@@ -204,7 +204,7 @@ object Widget {
         val position = if (list.size > 1) " · 1/${list.size}" else ""
         val label = if (kind == Kind.SMALL) "$tail$position" else "$head$position · $tail"
         rv.setTextViewText(R.id.w_label, label.uppercase(L.locale))
-        rv.setTextColor(R.id.w_label, if (live) pal.live else pal.fg3)
+        rv.setTextColor(R.id.w_label, if (live) pal.accent else pal.fg3)
 
         val target = if (live) e.finish else e.start
         val left = Duration.between(now, target)
@@ -243,7 +243,7 @@ object Widget {
                 rv.setTextViewText(ids[2], ev.title)
                 rv.setTextColor(ids[2], pal.fg)
                 rv.setTextViewText(ids[3], short(Duration.between(now, if (evLive) ev.finish else ev.start)))
-                rv.setTextColor(ids[3], if (evLive) pal.live else pal.fg2)
+                rv.setTextColor(ids[3], if (evLive) pal.accent else pal.fg2)
                 rv.setOnClickPendingIntent(ids[0], Reminders.openIntent(ctx, ev.id))
             }
         }
