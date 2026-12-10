@@ -80,6 +80,7 @@ object Widget {
             scheduleNext(ctx)
         } catch (ignored: Exception) {
         }
+        HackWidgets.updateAll(ctx)
     }
 
     /**
@@ -126,7 +127,7 @@ object Widget {
         }.uppercase(L.locale)
     }
 
-    private fun pixelBitmap(ctx: Context, text: String, color: Int, sizePx: Float): Bitmap {
+    fun pixelBitmap(ctx: Context, text: String, color: Int, sizePx: Float): Bitmap {
         val paint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
             typeface = ctx.resources.getFont(R.font.tiny5)
             textSize = sizePx

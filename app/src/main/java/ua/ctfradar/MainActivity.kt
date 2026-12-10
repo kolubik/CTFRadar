@@ -60,7 +60,7 @@ import java.time.format.DateTimeFormatter
 import java.util.Locale
 
 enum class Mode(val key: String) {
-    ALL("tab_all"), LIVE("tab_live"), ONLINE("tab_online"), ONSITE("tab_onsite"), FAV("tab_fav"), PAST("tab_past")
+    ALL("tab_all"), LIVE("tab_live"), ONLINE("tab_online"), ONSITE("tab_onsite"), UA("tab_ua"), FAV("tab_fav"), PAST("tab_past")
 }
 
 sealed class Row {
@@ -422,6 +422,9 @@ class MainActivity : Activity() {
         val refreshBtn = iconButton(R.drawable.ic_refresh) { refresh() }
         refreshIcon = refreshBtn.getChildAt(0) as ImageView
         bar.addView(refreshBtn, llp(dp(44), dp(44)))
+        bar.addView(iconButton(R.drawable.ic_trophy) {
+            startActivity(Intent(this, HackathonActivity::class.java))
+        }.apply { contentDescription = L.t("h_title") }, llp(dp(44), dp(44)))
         bar.addView(iconButton(R.drawable.ic_menu, 24) { showSettings() }, llp(dp(44), dp(44)))
         root.addView(bar)
         root.addView(hLine(), llp(MATCH, dp(1)))
@@ -923,11 +926,20 @@ class MainActivity : Activity() {
     private fun activeOn(e: CtfEvent, day: LocalDate): Boolean =
         !e.start.toLocalDate().isAfter(day) && !e.finish.toLocalDate().isBefore(day)
 
+    private val uaKeywords = listOf("ukraine", "україна", "kyiv", "київ", "lviv", "львів",
+        "odesa", "одеса", "kharkiv", "харків", "dnipro", "дніпро")
+
+    private fun isUkraine(e: CtfEvent): Boolean {
+        val loc = e.location.lowercase()
+        return uaKeywords.any { loc.contains(it) }
+    }
+
     private fun matches(e: CtfEvent, m: Mode, now: ZonedDateTime, fav: Set<String>) = when (m) {
         Mode.ALL, Mode.PAST -> true
         Mode.LIVE -> isLive(e, now)
         Mode.ONLINE -> !e.onsite
         Mode.ONSITE -> e.onsite
+        Mode.UA -> isUkraine(e)
         Mode.FAV -> fav.contains(e.id.toString())
     }
 
@@ -977,7 +989,7 @@ class MainActivity : Activity() {
         statNums[2].text = upcoming.size.toString()
 
         // Day strip
-        dayStripBox.visibility = if (mode == Mode.PAST) View.GONE else View.VISIBLE
+        dayStripBox.visibility = if (mode == Mode.PAST || mode == Mode.UA) View.GONE else View.VISIBLE
         for (c in dayCells) {
             val n = upcoming.count { activeOn(it, c.date) }
             val sel = c.date == selectedDay
@@ -1001,7 +1013,8 @@ class MainActivity : Activity() {
         for ((m, pair) in tabs) {
             val (label, underline) = pair
             val sel = m == mode
-            val count = if (m == Mode.PAST) searchedPast.size else searchedUp.count { matches(it, m, now, fav) }
+            val count = if (m == Mode.PAST) searchedPast.size
+                else searchedUp.count { matches(it, m, now, fav) }
             val sb = SpannableStringBuilder(L.t(m.key).uppercase(L.locale))
             if (m != Mode.PAST || past.isNotEmpty()) {
                 val i = sb.length
@@ -1057,6 +1070,7 @@ class MainActivity : Activity() {
         searching -> Row.Empty(R.drawable.ic_search, L.t("e_search_t"), L.t("e_search_s"), false)
         mode == Mode.FAV -> Row.Empty(R.drawable.ic_star, L.t("e_fav_t"), L.t("e_fav_s"), false)
         mode == Mode.LIVE -> Row.Empty(R.drawable.ic_clock, L.t("e_live_t"), L.t("e_live_s"), false)
+        mode == Mode.UA -> Row.Empty(R.drawable.ic_flag, L.t("e_ua_t"), L.t("e_ua_s"), false)
         else -> Row.Empty(R.drawable.ic_flag, L.t("e_cat_t"), L.t("e_cat_s"), false)
     }
 

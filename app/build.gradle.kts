@@ -11,8 +11,8 @@ android {
         applicationId = "ua.ctfradar"
         minSdk = 26
         targetSdk = 34
-        versionCode = 7
-        versionName = "3.2"
+        versionCode = 8
+        versionName = "3.3"
     }
 
     // Release key comes from GitHub secrets (see .github/workflows/build.yml).
@@ -44,4 +44,8 @@ android {
     kotlinOptions {
         jvmTarget = "17"
     }
+}
+
+dependencies {
+    implementation("com.airbnb.android:lottie:6.6.0")
 }

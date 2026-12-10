@@ -69,6 +69,10 @@ New versions install over old ones. Saved events and settings are kept.
 - Adapts to small phones, tablets and landscape mode
 - Pull the list down to refresh
 
+## // Hackathons
+
+A separate screen (the trophy button) lists upcoming hackathons from the [DOU.ua calendar](https://dou.ua/calendar/tags/%D1%85%D0%B0%D0%BA%D0%B0%D1%82%D0%BE%D0%BD/), with three widgets of its own: mini (2×1), nearest (4×2) and list (4×3). The list is cached for offline use.
+
 ## // Widgets
 
 | Widget | Size | What it shows |
@@ -120,7 +124,7 @@ The APK appears in `app/build/outputs/apk/release/`.
 
 ## // Built with
 
-- Kotlin and the Android SDK, no third-party libraries
+- Kotlin and the Android SDK; the only third-party library is [Lottie](https://github.com/airbnb/lottie-android) (Apache 2.0)
 - Minimum Android version 8.0 (API 26)
 - Fonts: [Tiny5](https://github.com/Gissio/font_tiny5) and [JetBrains Mono](https://www.jetbrains.com/lp/mono/), SIL Open Font License 1.1
 

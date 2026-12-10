@@ -6,4 +6,10 @@
     <string name="widget_desc">Nearest saved CTF with a live countdown</string>
     <string name="widget_small_desc">Countdown to the nearest saved CTF</string>
     <string name="widget_list_desc">Saved CTFs: the nearest one and three more</string>
+    <string name="hack_small_name">Hackathons · mini</string>
+    <string name="hack_next_name">Hackathons</string>
+    <string name="hack_list_name">Hackathons · list</string>
+    <string name="hack_small_desc">Days until the nearest hackathon</string>
+    <string name="hack_next_desc">The nearest hackathon with date and city</string>
+    <string name="hack_list_desc">Upcoming hackathons from the DOU calendar</string>
 </resources>

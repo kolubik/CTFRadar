@@ -115,7 +115,7 @@ val PLATFORMS = listOf(
 
 /** Author credit shown in the app. */
 object Author {
-    const val NAME = "Sen_txl"
-    const val GITHUB = "Darkhash47"
-    const val URL = "https://github.com/Darkhash47"
+    const val NAME = "meowcryp"
+    const val GITHUB = "kolubik"
+    const val URL = "https://github.com/kolubik"
 }
