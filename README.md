@@ -3,10 +3,10 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/Darkhash47/CTFRadar/releases/latest"><img src="https://img.shields.io/badge/download-APK-0A0A0A?style=for-the-badge&logo=android&logoColor=white" alt="Download APK"></a>
-  <img src="https://img.shields.io/badge/Android-8.0%2B-0A0A0A?style=for-the-badge" alt="Android 8.0+">
-  <img src="https://img.shields.io/badge/Kotlin-2.0-0A0A0A?style=for-the-badge&logo=kotlin&logoColor=white" alt="Kotlin">
-  <img src="https://img.shields.io/github/v/release/Darkhash47/CTFRadar?style=for-the-badge&color=0A0A0A&label=release" alt="Latest release">
+  <a href="https://github.com/kolubik/CTFRadar/releases/latest"><img src="https://img.shields.io/badge/download-APK-0E0E14?style=for-the-badge&logo=android&logoColor=white" alt="Download APK"></a>
+  <img src="https://img.shields.io/badge/Android-8.0%2B-0E0E14?style=for-the-badge" alt="Android 8.0+">
+  <img src="https://img.shields.io/badge/Kotlin-2.0-0E0E14?style=for-the-badge&logo=kotlin&logoColor=white" alt="Kotlin">
+  <img src="https://img.shields.io/github/v/release/kolubik/CTFRadar?style=for-the-badge&color=0E0E14&label=release" alt="Latest release">
 </p>
 
 <p align="center">
@@ -32,7 +32,7 @@ The app has no backend, no ads and no trackers. Data is loaded directly from the
 
 ## // Download
 
-1. Open the [latest release](https://github.com/Darkhash47/CTFRadar/releases/latest).
+1. Open the [latest release](https://github.com/kolubik/CTFRadar/releases/latest).
 2. Download `CTFRadar.apk` from the **Assets** section.
 3. Open the file and allow installation from this source.
 
@@ -108,7 +108,7 @@ app/src/main/java/ua/ctfradar/
 
 ## // Build from source
 
-Every push to `main` builds a signed APK with GitHub Actions and publishes it to [Releases](https://github.com/Darkhash47/CTFRadar/releases).
+Every push to `main` builds a signed APK with GitHub Actions and publishes it to [Releases](https://github.com/kolubik/CTFRadar/releases).
 
 To build locally, open the project in Android Studio, or run:
 
@@ -128,15 +128,15 @@ The APK appears in `app/build/outputs/apk/release/`.
 
 <table>
   <tr>
-    <td><b>Sen_txl</b></td>
-    <td><a href="https://github.com/Darkhash47">github.com/Darkhash47</a></td>
+    <td><b>meowcryp</b></td>
+    <td><a href="https://github.com/kolubik">github.com/kolubik</a></td>
   </tr>
 </table>
 
-Ideas and bug reports: open an [Issue](https://github.com/Darkhash47/CTFRadar/issues).
+Ideas and bug reports: open an [Issue](https://github.com/kolubik/CTFRadar/issues).
 
 ## // Credits
 
-© 2026 Sen_txl (Darkhash47)
+© 2026 meowcryp (kolubik)
 
 Event data is provided by [CTFtime.org](https://ctftime.org). The Tiny5 and JetBrains Mono fonts are distributed under the SIL Open Font License 1.1 ([docs/FONTS-LICENSE.txt](docs/FONTS-LICENSE.txt)).
